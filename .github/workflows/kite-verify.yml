@@ -1,0 +1,124 @@
+name: Kite public Compose verification
+'on':
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: Reviewed default branch commit (40 lowercase hex)
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  disposable:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.event.repository.visibility == 'public' &&
+      github.event.repository.private == false &&
+      github.event.repository.fork == false &&
+      github.ref_type == 'branch' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      github.run_number == '1' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: kite-ci-${{ github.run_id }}
+    steps:
+      - name: Checkout reviewed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+          show-progress: false
+      - name: Verify fixed commit and reviewed 62-file manifest
+        shell: bash
+        env:
+          REVIEWED_COMMIT: ${{ inputs.reviewed_commit }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$REVIEWED_COMMIT" == "$GITHUB_SHA" && "$REVIEWED_COMMIT" == "$(git rev-parse HEAD)" ]]
+          printf '%s  %s\n' 64a57114830b059f47392087816d7884efa7a5eefaa5b9108d0a5d50cf190cde SHA256SUMS | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          test "$(wc -l < SHA256SUMS)" -eq 62
+          test "$(git ls-files | wc -l)" -eq 64
+          printf 'PASS reviewed commit and 62 exact source files\n'
+      - name: Prepare pinned browser test dependencies
+        shell: bash
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          node --version
+          npm ci --include=dev --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          npm run build
+          browser=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)
+          test -x "$browser"
+          "$browser" --version
+          echo "CHROMIUM_PATH=$browser" >> "$GITHUB_ENV"
+          if ! fc-match -f '%{family}\n' 'Noto Sans CJK SC' | grep -q 'Noto Sans CJK SC'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fi
+          fc-match 'Noto Sans CJK SC'
+      - name: Real Compose cold boot and full synthetic host E2E
+        id: exercise
+        shell: bash
+        timeout-minutes: 9
+        run: |
+          set -euo pipefail
+          docker compose version
+          engine=$(docker version --format '{{.Server.Version}}')
+          echo "Docker Engine $engine"
+          [[ "$engine" =~ ^[0-9]+\. ]] && (( ${engine%%.*} >= 28 )) || exit 1
+          docker compose config --quiet
+          docker compose up --build -d --wait --wait-timeout 90
+          export KITE_EVIDENCE="$RUNNER_TEMP/kite-runs"
+          mkdir -p "$KITE_EVIDENCE"
+          test "$(docker compose port kite 8207)" = '127.0.0.1:8207'
+          echo 'PASS API only published on 127.0.0.1:8207'
+          python3 - <<'PY'
+          import json, urllib.request
+          for route, expected in [('health', {'status':'ok'}), ('openapi.json',json.load(open('docs/openapi.json')))]:
+              with urllib.request.urlopen('http://127.0.0.1:8207/api/v1/'+route,timeout=5) as r:
+                  assert r.status == 200 and json.load(r) == expected
+          print('PASS host health and exact live OpenAPI schema')
+          PY
+          docker compose exec -T kite python -B - < server/test_contract.py
+          node tests/e2e.mjs
+          node tests/speed.mjs
+          python3 - <<'PY'
+          import json, os, runpy, subprocess
+          from datetime import UTC, datetime
+          from pathlib import Path
+          p=Path(os.environ['KITE_EVIDENCE'])
+          r=json.loads((p/'e2e.json').read_text())
+          assert r['pass'] and len(r['devices']) == 6 and r['checkedScreens'] == 68
+          assert r['outbound']==r['pageErrors']==0 and r['offlineMs']>=10000
+          assert all(d['pass'] and d['maxOverflowPx']==0 for d in r['devices'])
+          assert len(list((p/'screens').glob('*.png'))) == 32
+          print('PASS 6/6 browser combinations, 68 layouts, 32 screenshots, 10-second recovery')
+          f=runpy.run_path('tests/verify.py',run_name='kite_ci_helpers')
+          request=f['request']; ready=f['ready']
+          _,token=request('/agent/sessions',200,body={'source_channel':'poster','consent':True,'consent_version':'h5-v1','consent_at':datetime.now(UTC).isoformat()})
+          assert token; request('/me',200,key=token)
+          subprocess.run(['docker','compose','down'],check=True)
+          subprocess.run(['docker','compose','up','-d','--wait','--wait-timeout','90'],check=True)
+          mapped=subprocess.check_output(['docker','compose','port','kite','8207'],text=True).strip()
+          assert mapped=='127.0.0.1:8207'
+          ready(); result,_=request('/me',401,key=token)
+          assert result['code']=='SESSION_EXPIRED'
+          print('PASS rebuilt synthetic mock, old session invalidated, health/schema still correct')
+          PY
+      - name: Clean only this isolated stack
+        if: ${{ always() && steps.exercise.outcome != 'skipped' }}
+        shell: bash
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          docker compose down --volumes --remove-orphans
+          test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")"
+          test -z "$(docker volume ls -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")"
+          test -z "$(docker network ls -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")"
+          printf 'PASS isolated containers, networks and volumes removed\n'
