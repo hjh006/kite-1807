@@ -1,0 +1,396 @@
+{
+  "locks": {
+    "package-lock.json": "710155ffca200f2b4196cca12a1acbb6e5ea720a53927f7aa4f1cca258e2e340",
+    "requirements.txt": "2d97a602e0a9474ffde3c948bb39be7c8eeee761f083760beda3a3585a86a073"
+  },
+  "npm": {
+    "@esbuild/aix-ppc64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/android-arm": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/android-arm64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/android-x64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/darwin-arm64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/darwin-x64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/freebsd-arm64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/freebsd-x64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-arm": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-arm64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-ia32": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-loong64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-mips64el": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-ppc64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-riscv64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-s390x": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/linux-x64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/netbsd-arm64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/netbsd-x64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/openbsd-arm64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/openbsd-x64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/openharmony-arm64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/sunos-x64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/win32-arm64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/win32-ia32": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "@esbuild/win32-x64": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "platform"
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "license": "MIT",
+      "category": "build"
+    },
+    "playwright-core": {
+      "version": "1.66.1",
+      "license": "Apache-2.0",
+      "category": "qa"
+    },
+    "react": {
+      "version": "19.3.1",
+      "license": "MIT",
+      "category": "direct"
+    },
+    "react-dom": {
+      "version": "19.3.1",
+      "license": "MIT",
+      "category": "direct"
+    },
+    "scheduler": {
+      "version": "0.28.0",
+      "license": "MIT",
+      "category": "transitive"
+    }
+  },
+  "python": {
+    "annotated-doc": {
+      "version": "0.0.7",
+      "license": "MIT",
+      "category": "transitive",
+      "source": "https://pypi.org/project/annotated-doc/0.0.7/",
+      "licenseFiles": [
+        "annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6"
+    },
+    "annotated-types": {
+      "version": "0.8.0",
+      "license": "MIT",
+      "category": "transitive",
+      "source": "https://pypi.org/project/annotated-types/0.8.0/",
+      "licenseFiles": [
+        "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    "anyio": {
+      "version": "4.16.0",
+      "license": "MIT",
+      "category": "transitive",
+      "source": "https://pypi.org/project/anyio/4.16.0/",
+      "licenseFiles": [
+        "anyio-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+    },
+    "click": {
+      "version": "8.5.1",
+      "license": "BSD-3-Clause",
+      "category": "transitive",
+      "source": "https://pypi.org/project/click/8.5.1/",
+      "licenseFiles": [
+        "click-8.5.1.dist-info/licenses/LICENSE.txt"
+      ],
+      "linuxX64SHA256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    "fastapi": {
+      "version": "0.168.4",
+      "license": "MIT",
+      "category": "direct",
+      "source": "https://pypi.org/project/fastapi/0.168.4/",
+      "licenseFiles": [
+        "fastapi-0.168.4.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "93a769d406576581ac037d6f4b6a16f065b6a010f4749175a11a20506cafaf66"
+    },
+    "h11": {
+      "version": "0.16.0",
+      "license": "MIT",
+      "category": "transitive",
+      "source": "https://pypi.org/project/h11/0.16.0/",
+      "licenseFiles": [
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "linuxX64SHA256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    "idna": {
+      "version": "3.22",
+      "license": "BSD-3-Clause",
+      "category": "transitive",
+      "source": "https://pypi.org/project/idna/3.22/",
+      "licenseFiles": [
+        "idna-3.22.dist-info/licenses/LICENSE.md"
+      ],
+      "linuxX64SHA256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+    },
+    "opentelemetry-api": {
+      "version": "1.46.2",
+      "license": "Apache-2.0",
+      "category": "transitive",
+      "source": "https://pypi.org/project/opentelemetry-api/1.46.2/",
+      "licenseFiles": [
+        "opentelemetry_api-1.46.2.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e"
+    },
+    "pydantic": {
+      "version": "2.14.4",
+      "license": "MIT",
+      "category": "transitive",
+      "source": "https://pypi.org/project/pydantic/2.14.4/",
+      "licenseFiles": [
+        "pydantic-2.14.4.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+    },
+    "pydantic-core": {
+      "version": "2.50.5",
+      "license": "MIT",
+      "category": "transitive",
+      "source": "https://pypi.org/project/pydantic-core/2.50.5/",
+      "licenseFiles": [
+        "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d"
+    },
+    "starlette": {
+      "version": "1.11.2",
+      "license": "BSD-3-Clause",
+      "category": "transitive",
+      "source": "https://pypi.org/project/starlette/1.11.2/",
+      "licenseFiles": [
+        "starlette-1.11.2.dist-info/licenses/LICENSE.md"
+      ],
+      "linuxX64SHA256": "90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1"
+    },
+    "typing-inspection": {
+      "version": "0.4.5",
+      "license": "MIT",
+      "category": "transitive",
+      "source": "https://pypi.org/project/typing-inspection/0.4.5/",
+      "licenseFiles": [
+        "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+    },
+    "typing-extensions": {
+      "version": "4.16.0",
+      "license": "PSF-2.0",
+      "category": "transitive",
+      "source": "https://pypi.org/project/typing-extensions/4.16.0/",
+      "licenseFiles": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "linuxX64SHA256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    "uvicorn": {
+      "version": "0.58.0",
+      "license": "BSD-3-Clause",
+      "category": "direct",
+      "source": "https://pypi.org/project/uvicorn/0.58.0/",
+      "licenseFiles": [
+        "uvicorn-0.58.0.dist-info/licenses/LICENSE.md"
+      ],
+      "linuxX64SHA256": "438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e"
+    }
+  },
+  "qaNoticeHashes": {
+    "LICENSE": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+    "NOTICE": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+    "ThirdPartyNotices.txt": "a549d329bad8806fe279f0ecae0fc0270dec7e7c2dc8ec10f90e394f7c32b144",
+    "lib/serverRegistry.js.LICENSE": "3098a6efcbc11752cbdf6075fa65480f5470f78c8d981fab9c0796dc9a41cefe",
+    "lib/utilsBundle.js.LICENSE": "028005f9a80aa21866d959a6feca478bdf4d3563e773641196dcfc84917aef4f",
+    "lib/webp_codec.LICENSE": "995c7ee35aceb7666829b7a501ca89c0864e12b493c1174b155774ab1e03d831"
+  },
+  "qaInlinedNoticeFamilies": {
+    "@hono/node-server@2.1.6": "MIT-family",
+    "@isaacs/nonrecursive-glob-match@1.1.0": "BlueOak-1.0.0",
+    "@modelcontextprotocol/sdk@1.32.0": "MIT-family",
+    "@sec-ant/readable-stream@0.4.1": "MIT-family",
+    "agent-base@9.0.0": "MIT-family",
+    "ajv-formats@3.0.1": "MIT-family",
+    "ajv@8.20.0": "MIT-family",
+    "ansi-colors@4.1.3": "MIT-family",
+    "ansi-regex@5.0.1": "MIT-family",
+    "balanced-match@4.0.4": "MIT-family",
+    "brace-expansion@5.1.0": "MIT-family",
+    "buffer-crc32@1.0.0": "MIT-family",
+    "buffer-from@1.1.2": "MIT-family",
+    "bundle-name@4.1.0": "MIT-family",
+    "bytes@3.1.2": "MIT-family",
+    "chokidar@4.0.3": "MIT-family",
+    "colors@1.4.0": "MIT-family",
+    "commander@15.0.0": "MIT-family",
+    "content-type@1.0.5": "MIT-family",
+    "cross-spawn@7.1.2": "MIT-family",
+    "debug@4.4.3": "MIT-family",
+    "default-browser-id@5.0.1": "MIT-family",
+    "default-browser@5.5.0": "MIT-family",
+    "define-lazy-prop@3.0.0": "MIT-family",
+    "diff@9.0.0": "BSD-family",
+    "dotenv@17.4.2": "BSD-family",
+    "enquirer@2.4.1": "MIT-family",
+    "eventsource-parser@3.1.0": "MIT-family",
+    "eventsource@3.0.7": "MIT-family",
+    "fast-deep-equal@3.1.3": "MIT-family",
+    "fast-uri@3.1.9": "BSD-family",
+    "get-east-asian-width@1.6.0": "MIT-family",
+    "get-stream@9.0.1": "MIT-family",
+    "graceful-fs@4.2.11": "ISC",
+    "has-flag@4.0.0": "MIT-family",
+    "hono@4.13.16": "MIT-family",
+    "https-proxy-agent@9.1.0": "MIT-family",
+    "ini@7.0.0": "ISC",
+    "ip-address@10.7.6": "MIT-family",
+    "is-docker@3.0.0": "MIT-family",
+    "is-in-ssh@1.0.0": "MIT-family",
+    "is-inside-container@1.0.0": "MIT-family",
+    "is-stream@4.0.1": "MIT-family",
+    "is-wsl@3.1.1": "MIT-family",
+    "isexe@2.0.0": "ISC",
+    "jpeg-js@0.4.4": "BSD-family",
+    "json-schema-traverse@1.0.0": "MIT-family",
+    "json5@2.2.3": "MIT-family",
+    "mime@4.1.0": "MIT-family",
+    "minimatch@11.0.10": "BlueOak-1.0.0",
+    "ms@2.1.3": "MIT-family",
+    "open@11.0.0": "MIT-family",
+    "path-key@3.1.1": "MIT-family",
+    "pend@1.2.0": "MIT-family",
+    "pkce-challenge@5.0.1": "MIT-family",
+    "pngjs@7.0.0": "MIT-family",
+    "powershell-utils@0.1.0": "MIT-family",
+    "progress@2.0.3": "MIT-family",
+    "proxy-agent-negotiate@1.1.0": "MIT (declared only)",
+    "proxy-from-env@2.1.0": "MIT-family",
+    "readdirp@4.1.2": "MIT-family",
+    "retry@0.13.1": "MIT-family",
+    "run-applescript@7.1.0": "MIT-family",
+    "shebang-command@2.0.0": "MIT-family",
+    "shebang-regex@3.0.0": "MIT-family",
+    "signal-exit@4.1.0": "ISC",
+    "smart-buffer@4.2.0": "MIT-family",
+    "socks-proxy-agent@10.1.0": "MIT-family",
+    "socks@2.8.9": "MIT-family",
+    "source-map-support@0.5.21": "MIT-family",
+    "source-map@0.6.1": "BSD-family",
+    "strip-ansi@6.0.1": "MIT-family",
+    "supports-color@7.2.0": "MIT-family",
+    "which@2.0.2": "ISC",
+    "ws@8.23.1": "MIT-family",
+    "wsl-utils@0.3.1": "MIT-family",
+    "yaml@2.9.0": "ISC",
+    "yauzl@3.4.0": "MIT-family",
+    "yazl@3.3.1": "MIT-family",
+    "zod-to-json-schema@3.25.2": "ISC",
+    "zod@4.6.7": "MIT-family"
+  }
+}
