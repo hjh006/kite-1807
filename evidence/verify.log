@@ -1,0 +1,28 @@
+Python 3.12.16 verification started 2026-12-24T14:24:42.776002+00:00
+START 1 sh start.sh
+PASS HTTP health 200, docs/openapi.json equals live schema
+RUN npm run audit:bundle
+PASS npm run audit:bundle
+RUN python -B -m unittest -v server.test_contract
+  PASS test_01_consent_gate
+  PASS test_02_safe_errors_and_isolation
+  PASS test_03_flow_contract_handoff_policy_and_resume
+  PASS test_04_booking_idempotence_atomic_replace_cancel_rights
+  PASS test_05_stop_and_expiry
+  PASS test_06_local_vault_no_user_reveal
+  PASS test_07_signed_loopback_and_deduplication
+  PASS test_08_schema_and_health
+  PASS test_09_static_compression_scope
+  Tests: 9
+PASS python -B -m unittest -v server.test_contract
+RUN node tests/e2e.mjs
+PASS node tests/e2e.mjs
+RUN node tests/speed.mjs
+PASS node tests/speed.mjs
+PASS fresh synthetic session accepted before restart
+STOP 1 owned server stopped, port free
+START 2 sh start.sh
+PASS HTTP health 200, docs/openapi.json equals live schema
+PASS old session rejected after restart, HTTP 401. Health 200.
+STOP 2 owned server stopped, port free
+PASS verification completed 2026-12-24T14:25:34.297232+00:00

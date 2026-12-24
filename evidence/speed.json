@@ -1,0 +1,91 @@
+{
+  "node": "v24.24.0",
+  "os": "linux",
+  "arch": "x64",
+  "device": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "deviceScaleFactor": 2,
+    "isMobile": true,
+    "hasTouch": true
+  },
+  "cpu": "host, unthrottled",
+  "network": "CDP emulation, latency ms, throughput bytes/s",
+  "profile": {
+    "offline": false,
+    "latency": 150,
+    "connectionType": "cellular4g",
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  },
+  "cache": "new context per run, HTTP cache disabled, service workers blocked",
+  "sample": "navigation start through load + visible controls + 1000 ms observation",
+  "limit_ms": 2000,
+  "runs": [
+    {
+      "run": 1,
+      "pass": true,
+      "blocked": 0,
+      "wire_bytes": 84410,
+      "responses": 3,
+      "cdp_ack": true,
+      "fcp_ms": 780,
+      "lcp_ms": 780,
+      "ready_ms": 782.21,
+      "pending": 0,
+      "first_screen_ms": 782.21
+    },
+    {
+      "run": 2,
+      "pass": true,
+      "blocked": 0,
+      "wire_bytes": 84410,
+      "responses": 3,
+      "cdp_ack": true,
+      "fcp_ms": 776,
+      "lcp_ms": 776,
+      "ready_ms": 779.21,
+      "pending": 0,
+      "first_screen_ms": 779.21
+    },
+    {
+      "run": 3,
+      "pass": true,
+      "blocked": 0,
+      "wire_bytes": 84410,
+      "responses": 3,
+      "cdp_ack": true,
+      "fcp_ms": 784,
+      "lcp_ms": 784,
+      "ready_ms": 784.41,
+      "pending": 0,
+      "first_screen_ms": 784.41
+    }
+  ],
+  "pass": true,
+  "chromium": "158.0.8127.0",
+  "summary": {
+    "fcp_ms": {
+      "median": 780,
+      "worst": 784
+    },
+    "lcp_ms": {
+      "median": 780,
+      "worst": 784
+    },
+    "ready_ms": {
+      "median": 782.21,
+      "worst": 784.41
+    },
+    "first_screen_ms": {
+      "median": 782.21,
+      "worst": 784.41
+    },
+    "wire_bytes": {
+      "median": 84410,
+      "worst": 84410
+    }
+  }
+}

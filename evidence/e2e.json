@@ -1,0 +1,110 @@
+{
+  "pass": true,
+  "devices": [
+    {
+      "width": 390,
+      "height": 844,
+      "font": 150,
+      "source": "poster",
+      "checks": 18,
+      "maxOverflowPx": 0,
+      "screens": [
+        "intro",
+        "refuse",
+        "voice-denied",
+        "offline",
+        "reconnected",
+        "chat",
+        "policy",
+        "stations",
+        "result",
+        "profile",
+        "erased"
+      ],
+      "pass": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "font": 100,
+      "source": "poster",
+      "checks": 10,
+      "maxOverflowPx": 0,
+      "screens": [
+        "intro",
+        "chat",
+        "result"
+      ],
+      "pass": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "font": 150,
+      "source": "campus",
+      "checks": 10,
+      "maxOverflowPx": 0,
+      "screens": [
+        "intro",
+        "chat",
+        "policy",
+        "stations",
+        "result",
+        "profile"
+      ],
+      "pass": true
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "font": 100,
+      "source": "campus",
+      "checks": 10,
+      "maxOverflowPx": 0,
+      "screens": [
+        "intro",
+        "chat",
+        "result"
+      ],
+      "pass": true
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "font": 150,
+      "source": "link",
+      "checks": 10,
+      "maxOverflowPx": 0,
+      "screens": [
+        "intro",
+        "chat",
+        "policy",
+        "stations",
+        "result",
+        "profile"
+      ],
+      "pass": true
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "font": 100,
+      "source": "link",
+      "checks": 10,
+      "maxOverflowPx": 0,
+      "screens": [
+        "intro",
+        "chat",
+        "result"
+      ],
+      "pass": true
+    }
+  ],
+  "outbound": 0,
+  "pageErrors": 0,
+  "consentPosts": 7,
+  "checkedScreens": 68,
+  "screenshots": 32,
+  "chromium": "158.0.8127.0",
+  "offlineMs": 10133
+}

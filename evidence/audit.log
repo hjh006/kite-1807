@@ -1,0 +1,8 @@
+
+> kite-h5-preview@1.0.0 audit:bundle
+> node scripts/audit.mjs
+
+QA notices checked, including ISC and BlueOak-1.0.0 components in Playwright.
+Locks OK: 31 npm, 14 Python. PSF-2.0 exception unresolved.
+Compose and Dockerfile static checks OK. Image build and container startup NOT tested by this check.
+Built assets and bundled React notices OK.

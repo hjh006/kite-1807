@@ -1,0 +1,14 @@
+test_01_consent_gate (server.test_contract.Contract.test_01_consent_gate) ... ok
+test_02_safe_errors_and_isolation (server.test_contract.Contract.test_02_safe_errors_and_isolation) ... ok
+test_03_flow_contract_handoff_policy_and_resume (server.test_contract.Contract.test_03_flow_contract_handoff_policy_and_resume) ... ok
+test_04_booking_idempotence_atomic_replace_cancel_rights (server.test_contract.Contract.test_04_booking_idempotence_atomic_replace_cancel_rights) ... ok
+test_05_stop_and_expiry (server.test_contract.Contract.test_05_stop_and_expiry) ... ok
+test_06_local_vault_no_user_reveal (server.test_contract.Contract.test_06_local_vault_no_user_reveal) ... ok
+test_07_signed_loopback_and_deduplication (server.test_contract.Contract.test_07_signed_loopback_and_deduplication) ... ok
+test_08_schema_and_health (server.test_contract.Contract.test_08_schema_and_health) ... ok
+test_09_static_compression_scope (server.test_contract.Contract.test_09_static_compression_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.435s
+
+OK
